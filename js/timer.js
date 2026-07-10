@@ -1,0 +1,49 @@
+const clockEl = document.getElementById("clock");
+const startBtn = document.getElementById("startBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+let duration = 25 * 60;
+let remaining = duration;
+let handle = null;
+
+function format(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function renderClock() {
+  clockEl.textContent = format(remaining);
+  document.title = `${format(remaining)} - Focus Sprint`;
+}
+
+function toggleTimer() {
+  if (handle) {
+    clearInterval(handle);
+    handle = null;
+    startBtn.textContent = "Start";
+    return;
+  }
+  startBtn.textContent = "Pause";
+  handle = setInterval(() => {
+    if (remaining <= 0) {
+      clearInterval(handle);
+      handle = null;
+      startBtn.textContent = "Start";
+      return;
+    }
+    remaining--;
+    renderClock();
+  }, 1000);
+}
+
+startBtn.addEventListener("click", toggleTimer);
+resetBtn.addEventListener("click", () => {
+  clearInterval(handle);
+  handle = null;
+  remaining = duration;
+  startBtn.textContent = "Start";
+  renderClock();
+});
+
+renderClock();
