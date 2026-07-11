@@ -10,9 +10,14 @@
   <main class="wrap">
     <h1>Focus Sprint</h1>
     <section class="panel" id="timerPanel">
+      <div class="row presets" id="presets">
+        <button data-min="25" class="active">25m Focus</button>
+        <button data-min="50">50m Deep</button>
+        <button data-min="5">5m Break</button>
+      </div>
       <div id="clock">25:00</div>
       <div class="row">
-        <button id="startBtn">Start</button>
+        <button id="startBtn" class="primary">Start</button>
         <button id="resetBtn">Reset</button>
       </div>
     </section>
