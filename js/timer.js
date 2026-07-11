@@ -1,6 +1,7 @@
 const clockEl = document.getElementById("clock");
 const startBtn = document.getElementById("startBtn");
 const resetBtn = document.getElementById("resetBtn");
+const presetsEl = document.getElementById("presets");
 
 let duration = 25 * 60;
 let remaining = duration;
@@ -17,19 +18,23 @@ function renderClock() {
   document.title = `${format(remaining)} - Focus Sprint`;
 }
 
-function toggleTimer() {
+function stop() {
   if (handle) {
     clearInterval(handle);
     handle = null;
-    startBtn.textContent = "Start";
+  }
+  startBtn.textContent = "Start";
+}
+
+function toggleTimer() {
+  if (handle) {
+    stop();
     return;
   }
   startBtn.textContent = "Pause";
   handle = setInterval(() => {
     if (remaining <= 0) {
-      clearInterval(handle);
-      handle = null;
-      startBtn.textContent = "Start";
+      stop();
       return;
     }
     remaining--;
@@ -37,12 +42,21 @@ function toggleTimer() {
   }, 1000);
 }
 
+presetsEl.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-min]");
+  if (!btn) return;
+  stop();
+  duration = Number(btn.dataset.min) * 60;
+  remaining = duration;
+  presetsEl.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderClock();
+});
+
 startBtn.addEventListener("click", toggleTimer);
 resetBtn.addEventListener("click", () => {
-  clearInterval(handle);
-  handle = null;
+  stop();
   remaining = duration;
-  startBtn.textContent = "Start";
   renderClock();
 });
 
