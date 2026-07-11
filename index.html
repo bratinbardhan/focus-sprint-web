@@ -21,7 +21,17 @@
         <button id="resetBtn">Reset</button>
       </div>
     </section>
+
+    <section class="panel">
+      <h2>Session Tasks</h2>
+      <form id="taskForm" class="row">
+        <input id="taskInput" type="text" placeholder="Add a topic or problem to finish..." required />
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <ul id="taskList"></ul>
+    </section>
   </main>
   <script src="js/timer.js"></script>
+  <script src="js/tasks.js"></script>
 </body>
 </html>
