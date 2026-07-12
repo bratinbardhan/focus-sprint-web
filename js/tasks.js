@@ -9,6 +9,12 @@ try {
   tasks = [];
 }
 
+function esc(str) {
+  return str.replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
 function saveTasks() {
   localStorage.setItem("focus_tasks", JSON.stringify(tasks));
 }
@@ -18,9 +24,9 @@ function renderTasks() {
     <li class="${t.done ? "done" : ""}">
       <label>
         <input type="checkbox" data-idx="${i}" ${t.done ? "checked" : ""} />
-        <span>${t.text}</span>
+        <span>${esc(t.text)}</span>
       </label>
-      <button class="del" data-del="${i}">x</button>
+      <button class="del" data-del="${i}" aria-label="Remove task">x</button>
     </li>
   `).join("");
 }
