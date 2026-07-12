@@ -8,7 +8,11 @@
 </head>
 <body>
   <main class="wrap">
-    <h1>Focus Sprint</h1>
+    <header class="head">
+      <h1>Focus Sprint</h1>
+      <span id="sessionCount">Completed today: 0</span>
+    </header>
+
     <section class="panel" id="timerPanel">
       <div class="row presets" id="presets">
         <button data-min="25" class="active">25m Focus</button>
@@ -30,8 +34,19 @@
       </form>
       <ul id="taskList"></ul>
     </section>
+
+    <section class="panel">
+      <h2>Upcoming Deadlines</h2>
+      <form id="examForm" class="row">
+        <input id="examTitle" type="text" placeholder="Exam or submission name" required />
+        <input id="examDate" type="date" required />
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <ul id="examList"></ul>
+    </section>
   </main>
   <script src="js/timer.js"></script>
   <script src="js/tasks.js"></script>
+  <script src="js/countdown.js"></script>
 </body>
 </html>
