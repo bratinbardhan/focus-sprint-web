@@ -2,10 +2,20 @@ const clockEl = document.getElementById("clock");
 const startBtn = document.getElementById("startBtn");
 const resetBtn = document.getElementById("resetBtn");
 const presetsEl = document.getElementById("presets");
+const sessionCountEl = document.getElementById("sessionCount");
 
 let duration = 25 * 60;
 let remaining = duration;
 let handle = null;
+
+function todayKey() {
+  return "focus_count_" + new Date().toISOString().slice(0, 10);
+}
+
+function updateSessionBadge() {
+  const count = Number(localStorage.getItem(todayKey()) || "0");
+  if (sessionCountEl) sessionCountEl.textContent = `Completed today: ${count}`;
+}
 
 function format(sec) {
   const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -35,6 +45,9 @@ function toggleTimer() {
   handle = setInterval(() => {
     if (remaining <= 0) {
       stop();
+      const next = Number(localStorage.getItem(todayKey()) || "0") + 1;
+      localStorage.setItem(todayKey(), String(next));
+      updateSessionBadge();
       return;
     }
     remaining--;
@@ -60,4 +73,5 @@ resetBtn.addEventListener("click", () => {
   renderClock();
 });
 
+updateSessionBadge();
 renderClock();
