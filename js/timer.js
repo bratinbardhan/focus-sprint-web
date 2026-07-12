@@ -55,6 +55,13 @@ function toggleTimer() {
   }, 1000);
 }
 
+document.addEventListener("keydown", (e) => {
+  if (e.code === "Space" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    toggleTimer();
+  }
+});
+
 presetsEl.addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-min]");
   if (!btn) return;
