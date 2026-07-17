@@ -45,6 +45,7 @@ function toggleTimer() {
   handle = setInterval(() => {
     if (remaining <= 0) {
       stop();
+      if (window.playChime) window.playChime();
       const next = Number(localStorage.getItem(todayKey()) || "0") + 1;
       localStorage.setItem(todayKey(), String(next));
       updateSessionBadge();
