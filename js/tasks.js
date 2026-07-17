@@ -20,6 +20,10 @@ function saveTasks() {
 }
 
 function renderTasks() {
+  if (!tasks.length) {
+    taskList.innerHTML = `<li style="color:#6c675d">No tasks added yet.</li>`;
+    return;
+  }
   taskList.innerHTML = tasks.map((t, i) => `
     <li class="${t.done ? "done" : ""}">
       <label>
