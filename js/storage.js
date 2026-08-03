@@ -11,3 +11,9 @@ window.FocusStorage = {
     if (Array.isArray(data.exams)) localStorage.setItem("focus_exams", JSON.stringify(data.exams));
   },
 };
+
+window.FocusStorage.taskStats = function () {
+  const tasks = JSON.parse(localStorage.getItem("focus_tasks") || "[]");
+  const done = tasks.filter(t => t.done).length;
+  return { total: tasks.length, done, remaining: tasks.length - done };
+};
