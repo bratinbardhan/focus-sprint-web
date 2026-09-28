@@ -1,0 +1,14 @@
+window.getStudyStreak = function () {
+  let streak = 0;
+  const d = new Date();
+  while (true) {
+    const key = "focus_count_" + d.toISOString().slice(0, 10);
+    if (Number(localStorage.getItem(key) || "0") > 0) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+};
